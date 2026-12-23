@@ -1,0 +1,8 @@
+Pillow
+opencv-python
+numpy
+torch
+soundfile
+openai
+google-genai
+azure-cognitiveservices-speech

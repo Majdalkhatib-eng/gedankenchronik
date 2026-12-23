@@ -1,71 +1,73 @@
-<div align="center">
+# Gedankenchronik — AI Philosophy Video Pipeline
 
-# 📖 Gedankenchronik
+**Gedankenchronik** is a German philosophy-duel video channel and the Python
+pipeline behind it: verified historical wounds, two-voice scripts, generated
+scenes, timed captions, GPU-accelerated rendering, quality gates and
+multi-platform publishing preparation.
 
-### A chronicle of thoughts — captured, structured, and revisited over time.
+[![YouTube](https://img.shields.io/badge/YouTube-GEDANKENCHRONIK-red?style=for-the-badge&logo=youtube)](https://youtube.com/@GEDANKENCHRONIK)
+[![Facebook](https://img.shields.io/badge/Facebook-Gedankenchronik-blue?style=for-the-badge&logo=facebook)](https://facebook.com/gedankenchronik)
+[![TikTok](https://img.shields.io/badge/TikTok-gedankenchronik-black?style=for-the-badge&logo=tiktok)](https://tiktok.com/@gedankenchronik)
 
-![Status](https://img.shields.io/badge/status-in%20development-blue?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
+## What this pipeline does
 
-</div>
+| Stage | What happens |
+|---|---|
+| Research | A verified historical incident ("wound") is chosen for a philosopher duel — never invented. |
+| Script | Hook, thesis, counter, final strike and CTA in a five-scene structure, two distinct voices. |
+| Voices | Local / cloud text-to-speech with natural pacing, loudness matching and rhythm gates. |
+| Scenes | Every scene image is generated for its exact sentence; meaning first, no library stock. |
+| Captions | Word-timed subtitles, speaker labels, masthead and luxury typography. |
+| Render | PyTorch / OpenCV / FFmpeg rendering with camera motion, golden dust and light effects. |
+| Quality gates | Frame checks, speaker/scene verification, duration and CTA-rhythm gates before publishing. |
+| Publishing | Titles, captions, hashtags and covers prepared per platform and peak time. |
 
----
+## Architecture
 
-## Overview
+```text
+verified wound -> duel script -> two voices -> generated scenes
+               -> timed captions -> GPU render -> quality gates
+               -> platform packages (YouTube / Facebook / TikTok)
+```
 
-**Gedankenchronik** (German for *“chronicle of thoughts”*) is a personal knowledge project for recording ideas as they evolve. Instead of scattered notes, every thought becomes a dated entry in a living chronicle — searchable, linkable, and easy to revisit months or years later.
+The engine is a single large Python module
+(`src/unified_philosophy_engine.py`, ~18,900 lines, 361 functions) that grew
+from daily production. It is published as a working production system, not as
+a polished library — refactoring into modules is on the roadmap.
 
-The goal is simple: **never lose a good idea, and always be able to see how your thinking developed.**
+## What you can learn from this code
 
-## Why Gedankenchronik?
+- Orchestrating LLM script generation with strict editorial rules
+- Text-to-speech timing, subtitle chunking and loudness normalisation
+- Generated-image scene pipelines with per-sentence visual verification
+- GPU frame compositing with PyTorch, OpenCV and FFmpeg pipes
+- Quality gates that stop a render instead of shipping a weak video
+- Preparing one video package for several platforms with different rules
 
-- 🧠 &nbsp;**Capture fast** — record a thought in seconds, before it fades.
-- 🗂️ &nbsp;**Structure naturally** — organize entries by date, topic, and tag.
-- 🔗 &nbsp;**Connect ideas** — link related thoughts across time.
-- 🔍 &nbsp;**Revisit & reflect** — search your chronicle and trace how an idea grew.
-- 🔒 &nbsp;**Own your data** — plain, portable files instead of a locked-in platform.
+## Setup (without secrets)
 
-## Planned Features
+```bash
+python -m venv venv
+pip install -r requirements.txt
+cp .env.example .env   # fill in your own keys locally, never commit them
+```
 
-| Area | Planned capability |
-| :--- | :--- |
-| ✍️ Capture | Quick dated entries with titles, tags, and mood/context metadata |
-| 🏷️ Organization | Topics, tags, and collections for projects and themes |
-| 🔍 Search | Full-text search across all entries |
-| 📅 Timeline | Chronological view of how ideas evolved |
-| 📤 Export | Clean Markdown / PDF export of entries and collections |
-| 📊 Reflection | Periodic summaries and “on this day” revisits |
+Required services are configured only through environment variables
+(Azure OpenAI / Speech / Vision, Gemini). No keys, tokens or personal data
+are included in this repository.
 
-## Design Principles
+## Project status
 
-1. **Simplicity first** — writing a thought should never feel like paperwork.
-2. **Plain-text friendly** — entries stay readable without special software.
-3. **Privacy by default** — personal thoughts belong to their author.
-4. **Built to last** — a chronicle should remain useful for decades.
-
-## Roadmap
-
-- [x] Project foundation and documentation
-- [ ] Entry format and data model
-- [ ] Command-line capture and search
-- [ ] Timeline and tag views
-- [ ] Export tools
-- [ ] Reflection summaries
-
-## Project Status
-
-🚧 **In development.** This repository currently contains the project foundation and documentation; implementation is being built step by step following the roadmap above.
+Active production system for a real channel, published December 2026.
+Honest limits: monolith structure, Windows-oriented paths, no automated
+tests yet, and some assets (voices, fonts, portraits) are not included.
 
 ## Author
 
-**Majd Alkhatib** — M.Sc. Electrical Engineering & Information Technology, Leibniz University Hannover  
-GitHub: [@Majdalkhatib-eng](https://github.com/Majdalkhatib-eng)
+**Majd Alkhatib** — M.Sc. Electrical Engineering & Information Technology,
+Leibniz University Hannover. GitHub: [@Majdalkhatib-eng](https://github.com/Majdalkhatib-eng)
 
----
+## License
 
-<div align="center">
-
-*Every great idea begins as a single thought — write it down.*
-
-</div>
+All rights reserved. Published for portfolio and learning review; please
+ask before reusing code or brand assets commercially.

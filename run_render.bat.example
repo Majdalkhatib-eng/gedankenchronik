@@ -1,0 +1,6 @@
+@echo off
+rem Example launcher: copy to run_render.bat, adjust paths, keep .env local.
+cd /d .\VideoAutomation
+for /f "usebackq tokens=1,* delims==" %%A in (".env") do set %%A=%%B
+set PYTHONIOENCODING=utf-8
+venv\Scripts\python.exe src\unified_philosophy_engine.py
