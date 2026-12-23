@@ -9,6 +9,20 @@ multi-platform publishing preparation.
 [![Facebook](https://img.shields.io/badge/Facebook-Gedankenchronik-blue?style=for-the-badge&logo=facebook)](https://facebook.com/gedankenchronik)
 [![TikTok](https://img.shields.io/badge/TikTok-gedankenchronik-black?style=for-the-badge&logo=tiktok)](https://tiktok.com/@gedankenchronik)
 
+## Differentiators
+
+| Differentiator | How Gedankenchronik does it |
+|---|---|
+| ✅ **Quality gates** | Frame checks, speaker/scene verification, duration and CTA-rhythm gates must pass before publishing. |
+| ⏱️ **Timed captions** | Word-timed subtitles with speaker labels, masthead and luxury typography, synced to the spoken line. |
+| 🎙️ **Natural voice, no speedup** | Two-voice TTS at natural pacing — no artificial speed-up; loudness matching and rhythm gates instead. |
+| 🩸 **Verified wounds** | Every duel starts from a verified historical incident — researched, never invented. |
+| ⚔️ **Two-voice duel** | Hook, thesis, counter, final strike and CTA in a five-scene structure, two distinct voices. |
+| 🎨 **Generated scenes** | Every scene image generated for its exact sentence — meaning first, no library stock. |
+| 🚀 **GPU render** | PyTorch / OpenCV / FFmpeg rendering with camera motion, golden dust and light effects. |
+| 🕐 **Publishing at peak times** | Titles, captions and hashtags per platform, scheduled around peak viewing times. |
+| 🖼️ **Thumbnails & covers** | Platform-specific thumbnails/covers in every publishing package. |
+
 ## What this pipeline does
 
 | Stage | What happens |
